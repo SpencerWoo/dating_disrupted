@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <meta name="description" content="A dating app designed around meeting in real life. Explore our thesis: profiles before photos, mutual willingness, and dates that actually happen.">
+  <title>Dating Disrupted — Designed to get you offline.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%23b7442d'/%3E%3Cpath d='M12 13v14h5c9 0 9-14 0-14z' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="#" aria-label="Dating Disrupted home"><span class="brand-dot" aria-hidden="true"></span> dating disrupted<span class="brand-period">.</span></a>
+    <nav aria-label="Main navigation"><a href="#thesis">The thesis</a><a href="#design">The design</a><a class="nav-last" href="#questions">Open questions <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="tiny-dot" aria-hidden="true"></span> A dating app, reconsidered</p>
+        <h1 id="hero-title">Less swiping.<br>More <em>showing up.</em></h1>
+        <p class="hero-description">The point of a dating app should be a date.<br class="desktop-break"> We’re designing backward from that.</p>
+        <a class="text-link" href="#thesis">Read the thesis <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Our guiding idea: meet the person, then see the picture, then make a plan.">
+        <div class="art-top"><span>THE ORDER MATTERS</span><span aria-hidden="true">01 / 03</span></div>
+        <div class="portrait-window" aria-hidden="true"><div class="profile-outline"><div class="head"></div><div class="shoulders"></div></div><div class="portrait-cover"><span>Person first.<br><i>Picture second.</i></span></div><span class="photo-label">PHOTOS REVEALED AFTER MUTUAL INTEREST</span></div>
+        <div class="art-bottom"><span>A little curiosity.<br>A different beginning.</span><span class="asterisk" aria-hidden="true">✳</span></div>
+      </div>
+      <div class="hero-foot"><span>OUR WORKING THESIS / V.01</span><span>Built for the part that happens offline.</span></div>
+    </section>
+
+    <section id="thesis" class="thesis section-pad" aria-labelledby="thesis-title">
+      <div class="wrap thesis-layout">
+        <div><p class="eyebrow">01 — The thesis</p><h2 id="thesis-title">A match is a start.<br><em>Not the outcome.</em></h2></div>
+        <div class="thesis-body"><p class="large-copy">Our starting belief: dating apps have their incentives backward. Attention is easy to count. Connection takes more intention.</p><p>We want to build a service that helps two people discover enough mutual interest to meet, then gets out of the way. More matches, longer sessions, and endless conversations aren’t our definition of success.</p><div class="north-star"><span class="eyebrow">Our north star</span><p>Real dates.<br>Confirmed by <em>both people.</em></p></div></div>
+      </div>
+    </section>
+
+    <section id="design" class="wrap section-pad" aria-labelledby="design-title">
+      <div class="section-heading"><div><p class="eyebrow">02 — The design</p><h2 id="design-title">Change the sequence.<br><em>Change the experience.</em></h2></div><p>Attraction matters. We’re giving the person a chance to make an impression before the photos do.</p></div>
+      <div class="journey">
+        <article class="journey-step"><span class="step-number">01</span><h3>Meet the profile.</h3><p>Start with what someone shares about themselves. Photos stay hidden while you decide whether you’re curious.</p><span class="step-note">Person before picture</span></article>
+        <article class="journey-step"><span class="step-number">02</span><h3>Reveal the photos.</h3><p>When both people are at least open, selected photos are revealed. Each person privately considers their interest again.</p><span class="step-note">Attraction gets its moment</span></article>
+        <article class="journey-step"><span class="step-number">03</span><h3>Make it mutual.</h3><p>If both are still open or more interested, it’s a full match. Conversation and date planning become available.</p><span class="step-note">Two willing people</span></article>
+        <article class="journey-step"><span class="step-number">04</span><h3>Make a plan.</h3><p>Propose a date inside the app: a time, a public place, and something to do. The other person can accept or suggest a change.</p><span class="step-note">From a chat to a calendar</span></article>
+        <article class="journey-step"><span class="step-number">05</span><h3>Close the loop.</h3><p>Afterward, each person independently confirms whether the date happened and can leave private feedback.</p><span class="step-note">Measure what actually happened</span></article>
+      </div>
+    </section>
+
+    <section class="interest-section section-pad" aria-labelledby="interest-title">
+      <div class="wrap interest-layout"><div class="interest-copy"><p class="eyebrow">03 — The interest rule</p><h2 id="interest-title">“Open” is<br><em>an opening.</em></h2><p>You don’t need fireworks to be curious. At both stages, mutual “Open” is enough to move forward. One “Not interested” stops the pairing, whatever the other person chooses.</p><p class="quiet">Responses stay private. Nobody sees your rating, and enthusiasm never overrides someone else’s no.</p><div class="interest-scale" aria-label="Four interest levels"><span>Not interested</span><span>Open</span><span>Interested</span><span>Very interested</span></div></div>
+      <div class="rule-demo"><div class="demo-heading"><span class="eyebrow">Try the rule</span><span class="demo-tag">Illustration</span></div><p class="demo-intro">Two private responses. One mutual decision.</p><div class="select-row"><label for="person-a">One person</label><select id="person-a"><option value="0">Not interested</option><option value="1" selected>Open</option><option value="2">Interested</option><option value="3">Very interested</option></select></div><div class="select-row"><label for="person-b">The other person</label><select id="person-b"><option value="0">Not interested</option><option value="1" selected>Open</option><option value="2">Interested</option><option value="3">Very interested</option></select></div><div class="rule-result" id="rule-result" role="status" aria-live="polite" aria-atomic="true"><span class="result-symbol" aria-hidden="true">↗</span><div><strong>There’s room to explore.</strong><p>Both are at least open. Reveal photos at stage one; unlock conversation at stage two.</p></div></div><p class="demo-footnote">Same rule at each stage. No combined numerical score.</p><noscript><p>Both responses must be Open, Interested, or Very interested to proceed. Any Not interested stops the pairing.</p></noscript></div></div>
+    </section>
+
+    <section class="wrap section-pad feedback-section" aria-labelledby="feedback-title">
+      <div class="section-heading"><div><p class="eyebrow">04 — After the date</p><h2 id="feedback-title">Good conduct.<br><em>Different from chemistry.</em></h2></div><p>A person can show up, be kind, and still not be your person. Our feedback should understand that.</p></div>
+      <div class="feedback-grid"><article><span class="feedback-index">A / ATTENDANCE</span><h3>Did you meet?</h3><p>Each person answers independently: met as planned, rescheduled, canceled, the other person didn’t show, or prefer not to answer.</p><p class="feedback-principle">Both must confirm before we count a mutually confirmed date. Silence isn’t a no-show report.</p></article><article><span class="feedback-index">B / CONDUCT</span><h3>How were you treated?</h3><ul><li>Did they represent themselves accurately?</li><li>Did they respect your boundaries?</li><li>Did they follow through on the plan?</li></ul><p class="feedback-principle">Private feedback, separate from attraction. Conflicting reports need care, not automatic penalties.</p></article><article><span class="feedback-index">C / CHEMISTRY</span><h3>Would you meet again?</h3><p>A separate, private question about your connection. A “no” here doesn’t make someone unreliable or disrespectful.</p><p class="feedback-principle">Meeting is the first outcome. Wanting a second date is a stronger signal of a useful introduction.</p></article></div>
+    </section>
+
+    <section id="questions" class="questions-section section-pad" aria-labelledby="questions-title"><div class="wrap questions-layout"><div><p class="eyebrow">05 — Still on the table</p><h2 id="questions-title">A thesis.<br><em>Not a finished answer.</em></h2><p>Some choices are settled. These deserve more thought before they become product rules.</p></div><div class="question-list"><article><span>01</span><div><h3>Who pays, and what does payment encourage?</h3><p>The initial proposal: men pay; women participate free. Can that support a useful service and genuine commitment? Pricing and its consequences are still open.</p><span class="open-label">Open question · Pricing</span></div></article><article><span>02</span><div><h3>Which signals should be public?</h3><p>Response time and conversation-to-date metrics could communicate follow-through. We still need to decide what is useful to show without creating pressure or exposing private activity.</p><span class="open-label">Open question · Public metrics</span></div></article><article><span>03</span><div><h3>How do we help a conversation become a date?</h3><p>In-app invitations are part of the design. Conversation limits, timing, and helpful prompts still need work. Meeting should feel possible, never compulsory.</p><span class="open-label">Open question · Getting offline</span></div></article></div></div></section>
+    <section class="closing wrap"><p class="eyebrow">The ambition is simple</p><p>Find a reason<br>to <em>close the app.</em></p><a class="text-link" href="#main">Back to the beginning <span aria-hidden="true">↑</span></a></section>
+  </main>
+  <footer class="site-footer wrap"><a class="wordmark" href="#">dating disrupted<span class="brand-period">.</span></a><p>A working thesis for a different kind of dating app.</p><span>CONCEPT / 2026</span></footer>
+</body>
+</html>
