@@ -8,8 +8,7 @@ Run `npm run dev`, then open http://localhost:4173. No dependencies or build ste
 
 ## Files
 
-- `dist/index.html` — thesis, matching flow, private feedback, and open questions
+- `dist/index.html` — three theses, matching flow, in-app date planning, post-date feedback, and demonstrated intent
 - `dist/styles.css` — responsive layout and visual design
-- `dist/script.js` — an illustrative mutual-interest rule explorer; no data is collected
 
 Serve the `dist` directory on any static web host.
