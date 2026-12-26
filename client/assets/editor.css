@@ -1,0 +1,167 @@
+.editor {
+  max-width: 770px;
+  margin-inline: auto;
+}
+.editor .page-heading {
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+#onboarding-form {
+  display: grid;
+  gap: 18px;
+}
+.editor-progress {
+  display: flex;
+  gap: 6px;
+}
+.editor-progress span {
+  flex: 1;
+  height: 4px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.editor-progress .filled { background: var(--accent); }
+#onboarding-form .pair { align-items: end; }
+#onboarding-form label, .photo-field > div { min-width: 0; margin: 0; }
+#onboarding-form .button-row { margin: 4px 0 0; }
+#onboarding-form .primary-button { margin-left: auto; }
+.photo-field {
+  display: grid;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.photo-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+#photo-count {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: bold;
+}
+.photo-previews {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 86px));
+  gap: 6px;
+}
+.photo-previews img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.photo-picker {
+  position: relative;
+  padding-inline: 16px;
+  background: var(--blue);
+}
+.photo-picker:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.photo-picker:hover { color: var(--ink); background: var(--butter); }
+#profile-photo {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#profile-photo::file-selector-button { cursor: pointer; }
+#profile-photo:disabled { cursor: wait; }
+
+@media (max-width: 620px) {
+  #onboarding-form, #onboarding-form .pair { gap: 14px; }
+}
+@media (min-width:360px) and (max-width:590px) {
+  #onboarding-form .pair { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  #onboarding-form .pair:first-of-type { grid-template-columns:1.6fr 1fr; }
+  #onboarding-form label { font-size:13px; }
+}
+
+.date-editor { max-width: 1080px; }
+.picker-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+.picker-count {
+  flex: none;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: bold;
+}
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 0 36px;
+}
+.event-choice {
+  display: grid;
+  grid-template-columns: 48px minmax(0,1fr) 117px;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+  cursor: pointer;
+}
+.event-choice .event-art { width: 100%; height: auto; }
+.event-label { display: block; font: 23px/1.15 var(--serif); letter-spacing: -.035em; }
+.event-info, .event-off {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+.event-off { color: var(--accent); }
+.event-choice select {
+  margin: 0;
+  padding: 9px 10px;
+  border-color: var(--line);
+  border-radius: 24px;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+  min-height: 40px;
+}
+.event-choice:hover select { border-color: var(--ink); }
+.event-choice select:has(option:checked:not([value="0"])) {
+  background-color: var(--blue);
+  color: var(--ink);
+  border-color: transparent;
+  font-weight: bold;
+}
+.event-choice select:has(option[value="3"]:checked) { background-color: var(--butter); }
+.event-choice option { background: white; color: var(--ink); }
+.more-events {
+  border-block: 1px solid var(--line);
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.more-events summary { padding: 12px 0; font-weight: bold; }
+.more-events details { margin-left: 16px; border-top: 1px solid var(--line); }
+.more-events summary:hover { color: var(--accent); }
+.more-events summary span { color: var(--muted); font-weight: normal; }
+@media (max-width: 880px) {
+  .event-grid { grid-template-columns: minmax(0,1fr); }
+  .date-editor { max-width: 620px; }
+}
+@media (max-width: 510px) {
+  .date-editor .page-heading { gap: 2px; }
+  .picker-heading { font-size: 14px; }
+  .event-choice {
+    grid-template-columns: 39px minmax(0,1fr) 100px;
+    gap: 7px;
+  }
+  .event-label { font-size: 21px; }
+  .event-info, .event-off { font-size: 12px; }
+  .event-choice select { padding: 9px 5px; font-size: 13px; }
+  .more-events details { margin-left: 0; }
+}

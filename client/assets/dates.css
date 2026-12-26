@@ -1,0 +1,262 @@
+.date-agenda {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 28px;
+}
+.date-agenda .surface {
+  padding: 0;
+}
+.date-agenda .eyebrow {
+  margin: 0 0 10px;
+}
+.agenda-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr 1.4fr auto 18px;
+  gap: 18px;
+  padding: 15px 20px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+  transition: background-color .16s;
+}
+.agenda-row:first-child { border-radius: 18px 18px 0 0; }
+.agenda-row:last-child { border-radius: 0 0 18px 18px; }
+.agenda-row:only-child { border-radius: 18px; }
+.agenda-row + .agenda-row { border-top: 1px solid var(--line); }
+.agenda-row:hover { background: var(--paper); color: var(--ink); }
+.day-stamp {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  flex: none;
+  width: 55px;
+  height: 58px;
+  gap: 2px;
+  border-radius: 12px;
+  font: 28px/1 var(--serif);
+  letter-spacing: -.04em;
+  background: var(--butter);
+}
+.day-stamp > span {
+  font: bold 10px/1.15 Arial,sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.agenda-who, .agenda-when {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  gap: 3px;
+}
+.agenda-who strong {
+  font: 25px/1.1 var(--serif);
+  letter-spacing: -.045em;
+}
+.agenda-who strong, .agenda-who > span, .agenda-when > span + span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agenda-who > span, .agenda-when > span + span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.agenda-status {
+  width: max-content;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 30px;
+  background: var(--blue);
+}
+.assigned .agenda-status {
+  color: white;
+  background: var(--accent);
+}
+.assigned .day-stamp {
+  color: white;
+  background: var(--ink);
+}
+.agenda-arrow { font-size: 18px; }
+.agenda-row:hover .agenda-arrow { color: var(--accent); }
+.date-columns {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 36px);
+  overflow-wrap: anywhere;
+}
+.date-columns h2, .saved-feedback h2 {
+  font: 400 clamp(26px, 2.4vw, 34px)/1.1 var(--serif);
+  letter-spacing: -.045em;
+  margin: 0;
+}
+.date-note {
+  display: grid;
+  justify-items: start;
+  gap: 15px;
+  border-radius: 18px;
+  padding: clamp(20px, 2.5vw, 34px);
+  background: var(--blue);
+}
+.date-note p, .plan-card p, #feedback-form p, #date-form p {
+  margin: 0;
+  line-height: 1.55;
+}
+.date-note p:not(.eyebrow) {
+  font-size: 15px;
+}
+.plan-card, #feedback-form, #date-form {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.plan-card > header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.plan-card dl {
+  display: grid;
+  margin: 0;
+  gap: 12px;
+  border-block: 1px dashed var(--line);
+  padding: 20px 0;
+}
+.plan-card dl > div {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  gap: 14px;
+  line-height: 1.45;
+}
+.plan-card dt { color: var(--muted); }
+.plan-card dd { margin: 0; white-space: pre-line; }
+.plan-card > a, .plan-card > button {
+  justify-self: start;
+}
+.plan-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.plan-actions .cancel-plan { flex: none; }
+.plan-card .button-row, #feedback-form .button-row { margin-top: 0; }
+.saved-feedback { max-width: 760px; }
+.cancel-date summary {
+  cursor: pointer;
+  color: var(--accent);
+  width: fit-content;
+}
+.cancel-date[open] p { margin: 14px 0; }
+.schedule-time p.fine-print { margin-top: 10px; }
+.date-pair {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: start;
+  gap: 18px;
+}
+#date-form label, #feedback-form label {
+  min-width: 0;
+  margin: 0;
+}
+#date-form input, #feedback-form select { min-width: 0; width: 100%; }
+#feedback-form section > p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 10px 0 18px;
+}
+#feedback-form section + section {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+#feedback-form fieldset {
+  border: none;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+#feedback-form legend {
+  font: bold 15px/1.3 Arial, sans-serif;
+  max-width: 100%;
+  padding: 0;
+  margin-bottom: 12px;
+}
+#feedback-form .conditional { margin-top: 12px; }
+#feedback-form .date-pair > label { align-self: end; }
+#feedback-form .date-pair > label:last-child:nth-child(odd) { grid-column: 1 / -1; }
+#feedback-form .date-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#feedback-form .date-options + .date-options { margin-top: 18px; }
+#feedback-form .date-chemistry { margin-block: 22px; }
+#feedback-form .date-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+}
+#feedback-form .date-options label:has(:checked) {
+  background: var(--butter);
+  border-color: var(--ink);
+}
+#feedback-form .date-options input {
+  margin: 0;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  accent-color: var(--ink);
+}
+@media (max-width: 900px) {
+  .date-columns { grid-template-columns: minmax(0,1fr); }
+  #feedback-form + .date-note { grid-row: 1; gap: 6px; }
+  #feedback-form + .date-note br { display: none; }
+}
+@media (max-width: 740px) {
+  .agenda-row {
+    grid-template-columns: auto minmax(0,1fr) auto;
+    grid-template-areas: "day who status" "day when when";
+    gap: 6px 12px;
+    padding: 16px;
+  }
+  .agenda-row .day-stamp {
+    grid-area: day;
+    align-self: start;
+    width: 45px;
+    height: 52px;
+    font-size: 24px;
+  }
+  .agenda-who { grid-area: who; }
+  .agenda-who strong { font-size: 23px; }
+  .agenda-when { grid-area: when; font-size: 13px; }
+  .agenda-status {
+    grid-area: status;
+    align-self: start;
+    font-size: 11px;
+    padding: 4px 7px;
+  }
+  .agenda-arrow { display: none; }
+  .plan-card dl > div { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (max-width: 590px) {
+  .date-pair { grid-template-columns: minmax(0,1fr); }
+  .plan-card > header { align-items: flex-start; gap: 12px; }
+  .plan-card.assigned > .primary-button { width: 100%; }
+  .date-note { gap: 10px; }
+  .plan-actions { gap: 8px; }
+  .plan-actions > * { padding-inline: 10px; }
+  .plan-actions .primary-button { flex: 1; }
+  #feedback-form button { width: 100%; }
+}
+
+.plan-card .test-time { display:flex; flex-wrap:wrap; gap:0 20px; margin-top:10px }

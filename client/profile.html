@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf8ef">
+  <title>Account settings — Dating Disrupted</title>
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/profile.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img width="40" height="40" src="/assets/mark.svg" alt="">dating disrupted.</a>
+    <a class="header-link" href="/app#me">My profile <span aria-hidden="true">↗</span></a>
+  </header>
+  <noscript>Turn on JavaScript to use Dating Disrupted.</noscript>
+  <main class="settings">
+    <h1>Account <em>settings.</em></h1>
+    <p id="profile-status" class="message" role="status">Loading your account…</p>
+    <div id="controls" hidden>
+      <section>
+        <div>
+          <h2 id="account-name"></h2>
+          <p id="account-email"></p>
+          <a id="switch" href="/testing" hidden>Switch test account ↗</a>
+        </div>
+        <a class="pill primary" id="edit" href="/app#onboarding">Edit profile</a>
+      </section>
+      <section>
+        <div>
+          <h2>Discovery</h2>
+          <p id="discovery-state"></p>
+        </div>
+        <button id="discovery" type="button" class="pill" aria-describedby="discovery-state"></button>
+      </section>
+      <section class="blocks">
+        <h2>Blocked people</h2>
+        <p id="blocked-note"></p>
+        <ul id="blocked-list"></ul>
+      </section>
+      <button id="logout" type="button">Sign out</button>
+    </div>
+  </main>
+</body>
+</html>

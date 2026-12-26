@@ -1,0 +1,81 @@
+.rank-intro { margin:24px 0 20px }
+.rank-intro p { margin-top:8px; max-width:78ch; color:var(--muted); font-size:15px }
+.rank-slots {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));
+  align-items:start;
+  gap:18px;
+}
+.rank-slots .surface.rank-slot { padding:0 }
+.rank-slot header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:15px 19px;
+  border-radius:17px 17px 0 0;
+  background:var(--blue);
+}
+.rank-slot h2 { font-size:23px; line-height:1.2; letter-spacing:-.035em }
+.rank-slot header span { flex:none; font-size:12px; font-weight:bold }
+.rank-slot ul { list-style:none; margin:0; padding:0 16px }
+.rank-row { display:flex; gap:10px; align-items:center; padding:11px 0 }
+.rank-row + .rank-row, .rank-slot > .fine-print { border-top:1px solid var(--line) }
+.rank-slot > .fine-print { padding:10px 16px; font-size:13px }
+.rank-number {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:30px;
+  height:30px;
+  background:var(--butter);
+  border-radius:50%;
+  font-size:13px;
+  font-weight:bold;
+}
+.rank-number:empty { background:transparent }
+.rank-person {
+  flex:1;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  border-radius:8px;
+}
+.rank-person .avatar { flex:none }
+.rank-person strong { font:400 23px/1.1 var(--serif); letter-spacing:-.04em }
+.rank-person small { display:block; margin-top:3px; font-size:13px; line-height:1.3 }
+.rank-person:hover strong { color:var(--accent) }
+.rank-controls { display:flex; align-items:center; gap:2px }
+.rank-button {
+  display:grid;
+  place-items:center;
+  min-height:40px;
+  min-width:38px;
+  border-radius:30px;
+  font:20px/1 Arial,sans-serif;
+}
+.rank-button:disabled { opacity:.32; cursor:default }
+.rank-button:not(:disabled):hover { background:var(--paper); color:var(--accent) }
+.rank-add { font-size:14px; font-weight:bold; border:1px solid var(--line); padding-inline:14px }
+.rank-add:not(:disabled):hover { background:var(--ink); color:white }
+@media (max-width:540px) {
+  .rank-slot header { padding:14px 12px }
+  .rank-slot h2 { font-size:20px }
+  .rank-slot ul { padding:0 10px }
+  .rank-person, .rank-row { gap:7px }
+  .rank-number { width:25px; height:25px; font-size:12px }
+  .rank-person .avatar { width:34px; height:34px }
+  .rank-person strong { font-size:21px }
+  .rank-button { min-width:34px }
+  .rank-add { padding-inline:11px }
+}
+@media (max-width:395px) {
+  .rank-slot h2 { font-size:18px }
+  .rank-person, .rank-row { gap:4px }
+  .rank-person strong { font-size:19px }
+  .rank-person small { font-size:12px }
+  .rank-person .avatar { width:29px; height:29px }
+  .rank-slot ul { padding:0 7px }
+  .rank-button { min-width:32px }
+}

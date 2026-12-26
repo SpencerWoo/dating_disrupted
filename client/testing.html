@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf8ef">
+  <title>Local test accounts — Dating Disrupted</title>
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/testing.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img width="40" height="40" src="/assets/mark.svg" alt="">dating disrupted.</a>
+    <a class="header-link" href="/app">Back to app <span aria-hidden="true">↗</span></a>
+  </header>
+  <noscript>Turn on JavaScript to use Dating Disrupted.</noscript>
+  <main class="testing">
+    <h1>Test <em>accounts.</em></h1>
+    <p><strong>Start as Alex.</strong> Pick Thursday dinner in Midtown, search for Maya and choose Interested on her profile. Switch to Maya and rate Alex’s profile and photo in Connections. Switch back to Alex for Maya’s photo.</p>
+    <p><strong>Skip to ranking as Jordan.</strong> Open Rank choices, rank Riley first on Thursday and Amara first on Saturday, then run the test draw to see two dates. Start as Winter to create a profile.</p>
+    <p class="note">Switching affects all tabs. The draw closes the week for all test accounts. Changes persist.</p>
+    <div class="filters">
+      <label>Search<input id="test-search" type="search" placeholder="Name or scenario"></label>
+      <label>Scenario<select id="test-group"><option value="">All scenarios</option></select></label>
+      <p id="test-count" role="status">Loading…</p>
+    </div>
+    <p id="test-status" class="message" role="alert"></p>
+    <div id="test-account-list"></div>
+  </main>
+</body>
+</html>

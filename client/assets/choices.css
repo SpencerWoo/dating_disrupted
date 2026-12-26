@@ -1,0 +1,81 @@
+:root { --yes:#176141; --mint:#e3f3e6; --no:#ac3022 }
+.event-area { color:var(--muted); font-size:13px; margin-left:4px }
+.event-menu[data-view="picks"] .event-tab[aria-pressed=true] b { background:var(--yes) }
+.pick-tabs { display:flex; align-items:center; gap:5px; width:fit-content; padding:4px; margin-bottom:14px; border-radius:26px; background:#efeae1 }
+.pick-tabs a { display:flex; justify-content:center; align-items:center; white-space:nowrap; gap:9px; border-radius:22px; padding:7px 16px; font-size:14px; font-weight:600; color:#5e5a52; transition:background-color .18s }
+.pick-tabs b { font-size:12px; border-radius:20px; min-width:22px; padding:2px 6px; text-align:center; background:#fffefa }
+.pick-tabs a:last-child b { background:var(--yes); color:white }
+.pick-tabs a:hover { background:#fcf9f2 }
+.pick-tabs a[aria-current] { background:white; color:var(--ink); box-shadow:0 1px 4px #302d261f }
+.pick-tabs a[aria-current]:first-child b { background:var(--ink); color:white }
+.pick-tabs a[aria-current]:last-child { color:var(--yes) }
+.pick-status { display:flex; gap:10px; align-items:center; border-radius:11px; background:var(--mint); color:var(--yes); padding:10px 12px; font-size:14px; margin-top:14px }
+.pick-status span { display:block; font-size:13px }
+.pick-status .icon { padding:4px; width:24px; height:24px; background:var(--yes); border-radius:50%; color:white; stroke-width:3 }
+.pick-status+.person-slot { margin-top:12px }
+.person-slot+.person-slot { margin-top:7px }
+.vote-title { position:relative; display:flex; align-items:center; justify-content:center; gap:4px }
+.choices .vote-title h2 { margin:0; font-size:clamp(24px,2.15vw,31px) }
+.vote-info { color:var(--muted); display:grid; place-items:center; min-width:36px; height:38px; border-radius:50% }
+.vote-info:hover,.vote-info[aria-expanded=true] { color:var(--ink); background:var(--paper) }
+#vote-help { position:absolute; z-index:2; right:0; bottom:100%; width:min(320px,100%); max-width:100%; background:var(--ink); color:white; padding:14px 17px; text-align:left; border-radius:14px; font-size:14px; line-height:1.48; box-shadow:0 6px 24px #302d2624 }
+#vote-help::after { content:''; position:absolute; right:15%; bottom:-5px; width:12px; height:12px; transform:rotate(45deg); background:var(--ink) }
+.vote-confirmation { display:flex; align-items:center; gap:16px; background:var(--mint); color:var(--yes); border:1px solid #b6d9bf; border-radius:16px; padding:17px 22px; margin:0 0 20px; overflow-wrap:anywhere }
+.vote-confirmation strong { display:block; font:normal 26px/1.17 var(--serif); letter-spacing:-.035em }
+.vote-confirmation div span { display:block; font-size:14px; margin-top:4px }
+.confirmed-mark { display:grid; place-items:center; height:40px; width:40px; color:white; background:var(--yes); border-radius:50%; flex:none }
+.confirmed-mark .icon { width:25px; height:25px; stroke-width:2.5 }
+.picks-link { margin-left:auto; border-radius:24px; border:1px solid var(--yes); padding:9px 16px; font-size:14px; font-weight:bold; white-space:nowrap }
+.picks-link:hover { color:white; background:var(--yes) }
+.choices .ratings { margin-top:14px }
+.choices .ratings button { transition:color .16s,background-color .16s,transform .16s,border-color .16s }
+.choices .ratings button:first-child { border-color:#ddb3a9; color:var(--no); background:#fff7f5 }
+.choices .ratings button:not(:first-child) { border-color:#86af97; color:var(--yes) }
+.choices .ratings button:last-child,.choices .ratings button:not(:first-child):is(:hover,:focus-visible,[aria-busy]) { background:var(--yes); border-color:var(--yes); color:white }
+.choices .ratings button:first-child:is(:hover,:focus-visible,[aria-busy]) { background:var(--no); border-color:var(--no); color:white }
+.choices .ratings button:last-child:hover { background:#104e33 }
+.choices .ratings button:active { transform:scale(.95) }
+.choices .ratings button[aria-busy] { opacity:1 }
+.choices .ratings button[aria-busy]::before { content:''; width:12px; height:12px; border:2px solid #ffffff60; border-top-color:white; border-radius:50% }
+#toast:is(.success,.pass,.error):not(:empty) { display:flex; align-items:center; gap:10px; min-height:50px; background:var(--no); font-weight:600; box-shadow:0 5px 22px #17221922 }
+#toast.success:not(:empty) { background:var(--yes) }
+#toast .icon { stroke-width:2.5 }
+@media(min-width:651px) and (max-width:930px) {
+  .choices .vote-title h2 { font-size:23px }
+}
+@media(max-width:670px) {
+  .vote-confirmation { display:grid; grid-template-columns:auto 1fr; gap:8px 11px; margin-bottom:14px; padding:14px 15px }
+  .confirmed-mark { width:30px; height:30px; align-self:start }
+  .confirmed-mark .icon { width:20px; height:20px }
+  .vote-confirmation strong { font-size:22px }
+  .vote-confirmation div span { font-size:13px }
+  .picks-link { grid-column:2; margin:0; width:fit-content; padding:4px 0; border:none; text-decoration:underline; text-underline-offset:3px }
+  .pick-tabs { width:100%; margin-bottom:10px }
+  .pick-tabs a { flex:1; padding:6px; gap:6px; font-size:13px }
+  .event-area { font-size:12px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .just-saved { animation:slide-in .32s ease-out }
+  .just-saved .confirmed-mark { animation:stamp .55s cubic-bezier(.15,.8,.35,1.25) }
+  .just-saved .confirmed-mark path { stroke-dasharray:28; animation:draw-check .32s .16s both }
+  .ratings button[aria-busy]::before { animation:turn .65s linear infinite }
+  #toast:is(.success,.pass,.error):not(:empty) { animation:appear .24s ease-out }
+  .choices .ratings button:enabled:hover { transform:translateY(-2px) }
+  .choices .ratings button:enabled:active { transform:scale(.95) }
+  #vote-help:not([hidden]) { animation:appear .15s ease-out }
+  @keyframes slide-in { from { opacity:0; transform:translateY(-10px) } }
+  @keyframes stamp { 0% {transform:scale(.45)} 55% {box-shadow:0 0 0 0 #17614144} 100% {box-shadow:0 0 0 14px transparent} }
+  @keyframes draw-check { from {stroke-dashoffset:28} to {stroke-dashoffset:0} }
+  @keyframes turn { to {transform:rotate(360deg)} }
+  @keyframes appear { from {opacity:0} }
+}
+@media(prefers-reduced-motion:reduce) {
+  .choices .ratings button,.person,.pick-tabs a { transition:none; transform:none }
+}
+.album { scroll-margin-top:14px }
+.choices .ratings button.vote-saved { opacity:1 }
+.choices .ratings button.vote-saved:not(:first-child) { background:var(--yes); color:white }
+@media(prefers-reduced-motion:no-preference) {
+  .pick-tabs a[aria-current] { animation:appear .17s ease-out }
+  .pick-status { animation:slide-in .24s ease-out }
+}
