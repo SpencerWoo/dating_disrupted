@@ -1,4 +1,7 @@
 import express from 'express';
+import { installAccounts, previousAccount } from './accounts.js';
+import { installMail, verifyMailAddress } from './mail.js';
+import { installModeration } from './moderation.js';
 import helmet from 'helmet';
 import { rateLimit } from 'express-rate-limit';
 import { parseCookie } from 'cookie';
@@ -43,7 +46,7 @@ export function createApp({ config, store, google, dating = createDating(store) 
   app.use(express.json({ limit: '16kb' }));
   app.use((req, res, next) => {
     req.cookies = parseCookie(req.headers.cookie || '');
-    if (/^\/(api|auth|dev)(\/|$)/.test(req.path) || ['/app', '/account', '/login', '/preview', '/testing'].includes(req.path)) {
+    if (/^\/(api|auth|dev)(\/|$)/.test(req.path) || ['/app', '/account', '/admin', '/login', '/preview', '/testing'].includes(req.path)) {
       res.set('Cache-Control', 'no-store');
     }
     next();
@@ -57,7 +60,7 @@ export function createApp({ config, store, google, dating = createDating(store) 
 
   function requireUser(req, res, next) {
     req.session = store.getSession(req.cookies[sessionCookie]);
-    if (!req.session) {
+    if (!req.session || moderation.isSuspended(req.session.userId)) {
       if (['/app', '/account'].includes(req.path)) return res.redirect('/login');
       return res.status(401).json({ error: 'Please sign in with Google.' });
     }
@@ -74,6 +77,11 @@ export function createApp({ config, store, google, dating = createDating(store) 
     handler: (_req, res) => res.status(429).send('Too many sign-in attempts. Please try again in 15 minutes.') });
   const writeLimit = rateLimit({ windowMs: 60 * 1000, limit: 30, standardHeaders: 'draft-8', legacyHeaders: false,
     handler: (_req, res) => res.status(429).json({ error: 'Please wait a minute before trying again.' }) });
+
+  installMail(store.db,config);
+  const routeOptions={app,config,store,dating,requireUser,requireCsrf,writeLimit,clientDir,localTesting};
+  const moderation=installModeration(routeOptions);
+  const accounts=installAccounts({...routeOptions,moderation,sessionCookie,cookieOptions,clearCookie});
 
   app.get('/api/events', (_req,res)=>{
     const week=weekOf(dating.now());
@@ -113,8 +121,16 @@ export function createApp({ config, store, google, dating = createDating(store) 
     if (config.gmailOnly && !identity.email.toLowerCase().endsWith('@gmail.com')) {
       return loginError(res, 'gmail-required');
     }
-    const user = store.upsertGoogleUser(identity);
+    accounts.clearRestricted(res);
+    const prior=previousAccount(store.db,identity.sub);
     store.deleteSession(req.cookies[sessionCookie]);
+    if(prior && moderation.isSuspended(prior.id)) {
+      clearCookie(res,sessionCookie);
+      if(!prior.erased) accounts.restrictedAccess(res,prior.id);
+      return loginError(res,prior.erased?'restricted':'suspended');
+    }
+    const user = store.upsertGoogleUser(identity,prior?.erased?prior.id:undefined);
+    verifyMailAddress(store.db,user.id);
     const session = store.createSession(user.id);
     res.cookie(sessionCookie, session.token, { ...cookieOptions, maxAge: SESSION_TTL });
     res.redirect('/app');
@@ -151,16 +167,18 @@ export function createApp({ config, store, google, dating = createDating(store) 
     res.status(204).end();
   });
 
-  app.get('/dev/accounts', requireTesting, (_req,res) => res.json({accounts:store.db.prepare(`SELECT u.id,p.display_name AS name,u.email,u.google_sub FROM test_accounts t JOIN users u ON u.id=t.user_id JOIN profiles p ON p.user_id=u.id ORDER BY p.display_name`).all().map(describeTestAccount)}));
+  app.get('/dev/accounts', requireTesting, (_req,res) => res.json({accounts:store.db.prepare(`SELECT u.id,p.display_name AS name,u.email,u.google_sub FROM test_accounts t JOIN users u ON u.id=t.user_id JOIN profiles p ON p.user_id=u.id WHERE length(u.email)>0 ORDER BY p.display_name`).all().map(describeTestAccount)}));
   app.post('/dev/login', requireTesting, authLimit, (req,res) => {
     if(req.get('origin')!==config.origin || !req.is('application/json')) return res.status(403).json({error:'Open the test account picker on this site.'});
     const id=req.body?.userId;
-    if(typeof id!=='string'||!dating.isTest(id))return res.status(404).json({error:'Test account not found.'});
+    if(typeof id==='string' && moderation.isSuspended(id))return res.status(403).json({error:'This account is suspended.'});
+    if(typeof id!=='string'||!dating.isTest(id)||!store.getUser(id)?.email)return res.status(404).json({error:'Test account not found.'});
+    accounts.clearRestricted(res);
     store.deleteSession(req.cookies[sessionCookie]);const session=store.createSession(id);
     res.cookie(sessionCookie,session.token,{...cookieOptions,maxAge:SESSION_TTL});res.json({ok:true});
   });
   app.get('/api/state', requireUser, (req,res) => res.json({user:store.getUser(req.session.userId),csrfToken:req.session.csrfToken,
-    testing:Boolean(localTesting(req)&&dating.isTest(req.session.userId)),...dating.state(req.session.userId)}));
+    testing:Boolean(localTesting(req)&&dating.isTest(req.session.userId)),...dating.state(req.session.userId),alerts:accounts.alerts(req.session.userId)}));
   app.get('/api/discover',requireUser,(req,res)=>res.json({people:dating.discover(req.session.userId)}));
   app.post('/api/discovery',requireUser,requireCsrf,writeLimit,(req,res)=>res.json(dating.setPaused(req.session.userId,req.body?.paused)));
   app.post('/api/people/:id/block',requireUser,requireCsrf,writeLimit,(req,res)=>res.json(dating.block(req.session.userId,req.params.id)));
@@ -183,6 +201,9 @@ export function createApp({ config, store, google, dating = createDating(store) 
       if(!files.length || files.length>5 || files.some(f=>!(f instanceof File) || f.size>2*1024*1024))
         throw new AppError(400,'Choose up to 5 photos, each up to 2 MB.');
       const pictures=await Promise.all(files.map(async file=>({mime:file.type,bytes:Buffer.from(await file.arrayBuffer())})));
+      // An account may have been deleted or suspended while decoding the multipart body.
+      if(store.getSession(req.cookies[sessionCookie])?.userId!==req.session.userId)
+        return res.status(401).json({error:'Please sign in again.'});
       dating.putAlbum(req.session.userId,pictures);
       res.json({ok:true});
     });
@@ -210,7 +231,8 @@ export function createApp({ config, store, google, dating = createDating(store) 
   app.get('/preview', (req, res) => res.redirect(localTesting(req)?'/testing':'/app'));
   app.get('/testing',requireTesting,(_req,res)=>res.sendFile(`${clientDir}testing.html`));
   app.get('/app', requireUser, (_req, res) => res.sendFile(`${clientDir}live.html`));
-  app.get('/account', requireUser, (req, res) => dating.pending(req.session.userId).length?res.redirect('/app'):res.sendFile(`${clientDir}profile.html`));
+  app.get('/privacy',(_req,res)=>res.sendFile(clientDir+'privacy.html'));
+  app.get('/terms',(_req,res)=>res.sendFile(clientDir+'terms.html'));
   app.get('/about', (_req, res) => res.sendFile(`${publicDir}index.html`));
   app.use('/assets', express.static(`${clientDir}assets`, { index: false }));
   app.use(express.static(publicDir, { extensions: ['html'] }));

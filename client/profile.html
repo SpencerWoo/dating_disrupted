@@ -19,27 +19,52 @@
     <h1>Account <em>settings.</em></h1>
     <p id="profile-status" class="message" role="status">Loading your account…</p>
     <div id="controls" hidden>
-      <section>
+      <section id="identity">
         <div>
           <h2 id="account-name"></h2>
-          <p id="account-email"></p>
+          <a id="admin" href="/admin" hidden>Review safety cases ↗</a>
           <a id="switch" href="/testing" hidden>Switch test account ↗</a>
         </div>
         <a class="pill primary" id="edit" href="/app#onboarding">Edit profile</a>
       </section>
-      <section>
+      <section id="discovery-controls">
         <div>
           <h2>Discovery</h2>
           <p id="discovery-state"></p>
         </div>
         <button id="discovery" type="button" class="pill" aria-describedby="discovery-state"></button>
       </section>
+      <section id="email-controls">
+        <div>
+          <h2>Date emails</h2>
+          <p id="email-state"></p>
+        </div>
+        <button id="email" class="pill" type="button" aria-describedby="email-state"></button>
+      </section>
       <section class="blocks">
         <h2>Blocked people</h2>
         <p id="blocked-note"></p>
         <ul id="blocked-list"></ul>
       </section>
-      <button id="logout" type="button">Sign out</button>
+      <div class="account-links">
+        <button id="logout" type="button">Sign out</button>
+        <a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+        <button id="erase" type="button">Delete account</button>
+      </div>
+      <dialog id="delete-dialog" aria-labelledby="delete-title">
+        <form id="delete-form">
+          <h2 id="delete-title">Delete your account?</h2>
+          <p>This cancels your dates and permanently removes your profile, photos, messages and feedback from the app. You’ll be signed out everywhere.</p>
+          <p>We keep limited safety records for blocks, reports and suspensions. <a href="/privacy#deletion" target="_blank" rel="noopener">Details</a></p>
+          <label for="delete-check">Type <strong>DELETE</strong> to confirm.</label>
+          <input id="delete-check" name="confirm" autocomplete="off" spellcheck="false" required pattern="DELETE">
+          <p class="message" id="delete-error" role="alert"></p>
+          <div class="account-links">
+            <button type="button" id="keep" class="pill">Keep account</button>
+            <button type="submit" class="pill danger" disabled>Delete permanently</button>
+          </div>
+        </form>
+      </dialog>
     </div>
   </main>
 </body>

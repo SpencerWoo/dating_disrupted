@@ -78,7 +78,8 @@ function setupNav() {
   const titles = {discover:'Discover',matches:'Connections',dates:'Dates',me:'Profile'};
   $('#main-nav').innerHTML = gated || !state.profile.completed ? '' : Object.entries(titles).map(([r,label])=>
     `<a href="#${r}" ${current===r?'aria-current="page"':''}>${icon(r)}${label}${counts[r]?`<b>${counts[r]}</b>`:''}</a>`).join('');
-  $('#settings').hidden=gated;
+  $('#settings').hidden=false;
+  showAlerts();
   $('#settings').textContent=initials(state.profile);
   $('#logout').hidden=!gated;
   $('#switch-account').hidden=!state.testing;
@@ -629,6 +630,7 @@ document.addEventListener('click',event=>{
       for(const thumb of album.querySelectorAll('.photo-thumb')) thumb.setAttribute('aria-pressed',String(thumb===b));
       return;
     }
+    case 'read-alert': return change(()=>post('/api/account/alerts/'+encodeURIComponent(b.dataset.id)+'/read'),{quiet:true});
     case 'close': return modal.close();
     case 'retry': return change(async()=>{});
     case 'filter': return openModal('Filter introductions',filterForm());
@@ -821,3 +823,15 @@ setInterval(poll,5000);
 refresh().catch(error=>{
   screen.innerHTML=empty('Couldn’t load the app.',e(error.message),null,button('retry','Retry'));
 });
+
+function showAlerts() {
+  const box=$('#account-alerts');
+  const alerts=state.alerts||[];
+  box.hidden=!alerts.length;
+  box.innerHTML=alerts.map(({label,id,kind})=>{
+    const message=kind==='fraud'
+      ? `<strong>Safety warning</strong><p>We suspended ${e(label)} for possible use of a false identity or attempts to obtain money. Never send money or personal financial information to another member. <a href="https://consumer.ftc.gov/articles/what-know-about-romance-scams" target="_blank" rel="noopener noreferrer">How to avoid romance scams ↗</a></p>`
+      : `<strong>Date cancelled</strong><p>Your date on ${e(new Date(Number(label)).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}))} is off. Please skip this meeting.</p>`;
+    return `<div><div>${message}</div>${button('read-alert','Got it','secondary-button',`data-id="${e(id)}"`)}</div>`;
+  }).join('');
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Safety review — Dating Disrupted</title>
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/moderation.css">
+  <script type="module" src="/assets/moderation.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img width="40" height="40" src="/assets/mark.svg" alt="">dating disrupted.</a>
+    <a class="header-link" href="/app">Back to app ↗</a>
+  </header>
+  <main>
+    <div class="heading">
+      <div>
+        <span class="eyebrow" id="mode">Private · Moderators</span>
+        <h1>Safety <em>review.</em></h1>
+      </div>
+      <button class="pill" id="refresh">Refresh</button>
+    </div>
+    <nav id="queues" aria-label="Review queues"></nav>
+    <p class="note" role="status" id="status">Loading cases…</p>
+    <div class="workspace">
+      <div>
+        <div id="list" aria-label="Cases" role="group"></div>
+        <nav id="pages" aria-label="Case pages"></nav>
+      </div>
+      <article id="detail" tabindex="-1" aria-label="Case details" hidden></article>
+    </div>
+    <noscript>Turn on JavaScript to review cases.</noscript>
+  </main>
+  <dialog aria-labelledby="decision">
+    <form id="action">
+      <h2 id="decision"></h2>
+      <p id="effect"></p>
+      <label for="reason">Private reason</label>
+      <textarea id="reason" rows="3" maxlength="1000" required placeholder="What informed this decision?"></textarea>
+      <div id="fraud-option" hidden>
+        <label><input id="fraud" type="checkbox" aria-describedby="warning"> Suspected financial fraud or false identity</label>
+        <p class="note" id="warning">This sends a safety alert naming the account to everyone who replied to its messages. Alerts can’t be recalled.</p>
+      </div>
+      <p class="message" id="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="pill" id="cancel">Cancel</button>
+        <button class="pill primary" id="confirm"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

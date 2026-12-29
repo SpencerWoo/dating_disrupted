@@ -5,6 +5,7 @@ import { randomUUID, randomBytes, createHash } from 'node:crypto';
 
 export const randomToken = () => randomBytes(32).toString('base64url');
 export const hashToken = token => createHash('sha256').update(token).digest('hex');
+export const erasedKey = sub => 'erased:' + hashToken('dating-disrupted:safety:' + sub);
 export const SESSION_TTL = 30 * 24 * 60 * 60 * 1000;
 export const OAUTH_TTL = 10 * 60 * 1000;
 
@@ -62,13 +63,21 @@ export function openDatabase(path) {
     close: () => db.close(),
     getUser,
     getProfile,
-    upsertGoogleUser(identity) {
+    upsertGoogleUser(identity, erasedId) {
       const now = new Date().toISOString();
       db.exec('BEGIN IMMEDIATE');
       try {
         // Google subject is the identity; email addresses may change.
         let user = db.prepare('SELECT id FROM users WHERE google_sub = ?').get(identity.sub);
-        if (!user) {
+        if (!user && erasedId) {
+          const result=db.prepare(`UPDATE users SET google_sub=?,email=?,created_at=?,last_login_at=?
+            WHERE id=? AND google_sub=? AND email=''`).run(identity.sub,identity.email,now,now,erasedId,
+              erasedKey(identity.sub));
+          if (result.changes!==1) throw new Error('Invalid returning account');
+          db.prepare('UPDATE profiles SET display_name=?,updated_at=? WHERE user_id=?')
+            .run((identity.given_name || identity.name || '').slice(0,80),now,erasedId);
+          user={id:erasedId};
+        } else if (!user) {
           user = { id: randomUUID() };
           db.prepare('INSERT INTO users VALUES (?, ?, ?, ?, ?)')
             .run(user.id, identity.sub, identity.email, now, now);

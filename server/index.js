@@ -1,3 +1,4 @@
+import { createMailer } from './mail.js';
 import { loadConfig } from './config.js';
 import { openDatabase } from './database.js';
 import { createGoogleProvider } from './google.js';
@@ -12,8 +13,9 @@ const store = openDatabase(config.databasePath);
 store.prune();
 const dating = createDating(store);
 if(config.enableTestAccounts)seedTestAccounts(store, dating);
-dating.sweep();
 const app = createApp({ config, store, google: createGoogleProvider(config), dating });
+const mailer=createMailer({store,config});
+dating.sweep();
 const server = app.listen(config.port, config.host, () => {
   console.log(`Dating Disrupted: ${config.origin}`);
   if(config.enableTestAccounts)console.log(`Local test accounts: ${config.origin}/testing`);
@@ -28,12 +30,18 @@ server.on('error', error => {
 });
 const cleanup = setInterval(() => store.prune(), 60 * 60 * 1000);
 cleanup.unref();
-const feedbackScheduler=setInterval(()=>{try{dating.sweep();}catch(error){console.error('Feedback scheduler:',error.code||error.name);}},15000);
+let dispatch;
+function processDates() {
+  try { dating.sweep(); }
+  catch(error) { console.error('Feedback scheduler:',error.code||error.name); return; }
+  if (!dispatch) dispatch=mailer.tick().catch(()=>console.error('Mail dispatch unavailable.')).finally(()=>{dispatch=null;});
+}
+const feedbackScheduler=setInterval(processDates,15000);
 feedbackScheduler.unref();
 function shutdown() {
   clearInterval(cleanup);
   clearInterval(feedbackScheduler);
-  server.close(() => { store.close(); process.exit(0); });
+  server.close(async () => { await dispatch; store.close(); process.exit(0); });
   setTimeout(() => process.exit(1), 5000).unref();
 }
 process.once('SIGINT', shutdown);

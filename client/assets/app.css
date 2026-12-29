@@ -201,3 +201,27 @@ input, select {
   .header-link { white-space: normal; text-align: right; }
   .brand { font-size: 18px; }
 }
+.sign-in-policy { padding-top: 12px; }
+.account-links { display:flex; gap:18px; align-items:baseline; flex-wrap:wrap; margin-top:16px; font-size:14px; }
+.account-links :is(button:not(.pill),a), #admin { text-underline-offset:4px; text-decoration:underline; }
+#admin { display:inline-block; font-size:14px; margin:10px 12px 0 0; }
+#erase { margin-left:auto; color:var(--tomato); }
+#delete-dialog { width:min(92%,465px); padding:clamp(18px,4vw,30px); background:var(--paper); color:var(--ink); border:1px solid var(--rule); border-radius:18px; }
+#delete-dialog::backdrop { background:rgba(29,25,20,.42); }
+#delete-form { font-size:15px; }
+#delete-form label { display:block; margin:18px 0 8px; }
+#delete-form input { width:100%; padding:10px; border:1px solid var(--rule); border-radius:8px; background:white; }
+#delete-form .account-links { gap:10px; }
+.danger { background:var(--tomato); color:white; border-color:var(--tomato); }
+.danger:disabled { cursor:not-allowed; opacity:.5; }
+
+.policy { max-width:700px; padding-block:clamp(36px,6vw,80px); }
+.policy h1 { margin:10px 0 24px; }
+.policy h2 { margin-top:34px; padding-top:24px; border-top:1px solid var(--rule); }
+.policy p { color:#444348; line-height:1.65; text-wrap:pretty; }
+.policy .intro { font:normal 23px/1.35 var(--serif); letter-spacing:-.025em; color:var(--ink); }
+.policy .notice { background:var(--blue); padding:18px 22px; border-radius:14px; }
+.policy a { text-underline-offset:3px; overflow-wrap:anywhere; }
+.policy .eyebrow { font:700 11px/1.4 Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+.policy nav { display:flex; gap:8px 20px; font-size:14px; flex-wrap:wrap; margin-top:24px; }
+.policy section { scroll-margin:12px; }

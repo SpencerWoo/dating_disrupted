@@ -1,3 +1,4 @@
+import { loadMailConfig } from './mail.js';
 import { resolve } from 'node:path';
 
 export function loadConfig(env = process.env) {
@@ -18,6 +19,8 @@ export function loadConfig(env = process.env) {
     throw new Error('Production requires an HTTPS APP_URL.');
   }
   return {
+    ...loadMailConfig(env),
+    adminSubjects:(env.ADMIN_GOOGLE_SUBJECTS || '').split(',').map(item=>item.trim()).filter(Boolean),
     port,
     host: env.HOST || (production ? '0.0.0.0' : '127.0.0.1'),
     origin: url.origin,

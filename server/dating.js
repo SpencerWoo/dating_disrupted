@@ -1,3 +1,5 @@
+import {migrateModeration} from './moderation.js';
+import {migrateAccounts} from './accounts.js';
 import {createConversationPolicy} from './conversation.js';
 import {validateImpressions, summarizeImpressions} from './impressions.js';
 import {createPhotos} from './photos.js';
@@ -64,6 +66,8 @@ export function migrateDating(db) {
       INSERT INTO app_migrations VALUES(3);
       COMMIT;`);
   }
+  migrateAccounts(db);
+  migrateModeration(db);
 }
 
 export function validateFeedback(body) {
@@ -142,7 +146,8 @@ export function createDating(store, { now = () => Date.now() } = {}) {
   }
   const connection = (viewer,other) => viewerMatch(rawConnection(viewer,other),viewer);
   const blocked = (a,b) => Boolean(db.prepare(`SELECT 1 FROM blocks WHERE
-    (owner_id=? AND subject_id=?) OR (owner_id=? AND subject_id=?)`).get(a,b,b,a));
+    (owner_id=? AND subject_id=?) OR (owner_id=? AND subject_id=?)
+    UNION ALL SELECT 1 FROM account_suspensions WHERE user_id IN (?,?)`).get(a,b,b,a,a,b));
   const paused = id => Boolean(db.prepare('SELECT 1 FROM discovery_pauses WHERE user_id=?').get(id));
   const dateFor = (id, userId) => {
     const d = db.prepare('SELECT * FROM dates WHERE id = ?').get(id);
@@ -326,6 +331,10 @@ export function createDating(store, { now = () => Date.now() } = {}) {
   function endPlan(d,userId,withdraw=false) {
     const time=now(), status=withdraw?'withdrawn':'cancelled';
     db.prepare('UPDATE dates SET status=?,cancelled_by=?,cancelled_at=? WHERE id=?').run(status,userId,time,d.id);
+    if(!withdraw) {
+      const m=matchFor(d.match_id,userId);
+      db.prepare('INSERT INTO account_alerts VALUES(?,?,?,?,?)').run(randomUUID(),otherId(m,userId),'cancelled',String(d.starts_at),time);
+    }
     event(d.id,userId,status,{dayOf:localDay(time,d.time_zone)===localDay(d.starts_at,d.time_zone),noticeAt:time});
   }
   function block(userId,id,report) {
@@ -505,7 +514,7 @@ export function createDating(store, { now = () => Date.now() } = {}) {
     matches(userId) {
       assertReady(userId);
       return db.prepare('SELECT * FROM matches WHERE user_a=? OR user_b=? ORDER BY created_at DESC').all(userId,userId)
-        .map(row=>viewerMatch(row,userId)).filter(m=>m && !['closed','expired'].includes(m.stage)).map(m=>{
+        .map(row=>viewerMatch(row,userId)).filter(m=>m && !['closed','expired'].includes(m.stage) && !blocked(m.user_a,m.user_b)).map(m=>{
         const mine=db.prepare('SELECT * FROM interests WHERE match_id=? AND user_id=?').get(m.id,userId);
         const ds=db.prepare('SELECT * FROM dates WHERE match_id=? ORDER BY created_at DESC').all(m.id).map(d=>dateView(d,userId));
         const access=conversation(m);

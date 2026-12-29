@@ -18,6 +18,7 @@ async function selectAccount(account, button) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ userId: account.id }),
     });
+    if (response.status === 403) throw new Error('This test account is suspended. Choose Alex to review suspensions in Account settings.');
     if (response.status === 429) throw new Error('Too many sign-ins. Try again in 15 minutes.');
     if (!response.ok) throw new Error('Couldn’t select this test account. Please try again.');
     location.assign('/app');

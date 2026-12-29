@@ -229,3 +229,9 @@ dialog .back button { font-size:30px; width:42px; flex:none }
   .record summary span { display:block; margin-left:16px }
   .tabs button { padding-inline:7px }
 }
+
+#account-alerts { width:min(92%,1100px); margin:16px auto; }
+#account-alerts > div { background:var(--butter); padding:16px 20px; border-radius:16px; display:flex; gap:16px; justify-content:space-between; align-items:center; margin-bottom:10px; overflow-wrap:anywhere; }
+#account-alerts p { margin:4px 0 0; font-size:14px; }
+#account-alerts button { flex:none; }
+@media(max-width:540px){ #account-alerts > div{align-items:start;flex-direction:column;} }

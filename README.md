@@ -2,6 +2,8 @@
 
 Dating Disrupted pairs people for one-hour dates in New York City. People choose recurring NYC events, rate profiles before seeing photos, and chat starting one hour before a confirmed date. The Node server stores Google accounts, profiles, private photos, messages and independent feedback in SQLite. The public site stays at `/` and `/about`.
 
+[Launch checklist and feature backlog](BACKLOG.md)
+
 ## Run
 
 Requires **Node.js 24+** for built-in SQLite.
@@ -31,6 +33,7 @@ The test picker has text search and scenario-group filters. Labels describe init
 
 | Account | What to test |
 | --- | --- |
+| Alex | Open **Account settings → Review safety cases**. Compare Quinn and Yara’s disputed attendance. Review reports from other test accounts, suspend and restore access, or resolve and reopen a case. |
 | Jordan | On a fresh database, open **Connections → Mutual** before drawing. Rank three Thursday evening choices and one Saturday morning choice independently. |
 | Riley | All 16 profile-rating pairs and all 16 photo-rating pairs, plus unanswered profile/photo decisions. Any Not interested closes the connection; Open/Open is permissive. |
 | Morgan | Incoming/outgoing invitations, counterproposal, declined/expired plans, upcoming agreed date, in-progress date, and cancellation with recorded notice. |
@@ -95,8 +98,19 @@ See [Google’s OpenID Connect server flow](https://developers.google.com/identi
 
 - Use Account settings to pause discovery and skip new assignments. Existing plans and conversations remain available. Resume anytime.
 - Block from a profile, chat, date or feedback screen. This closes existing connections, withdraws invitations, cancels upcoming plans and hides profiles in both directions. Feedback for agreed dates remains due. Unblocking does not restore an old connection.
-- The optional report is stored in the private SQLite database. There is no automatic notification, live monitoring or reviewer dashboard.
+- The private review queue covers reports, factual feedback conflicts and suspensions. A reviewer cannot see cases involving themselves. Private notes and chemistry are excluded. A review records a reason and an audit entry. Closing a dispute leaves the original feedback intact. Review is manual.
+- Suspension signs a member out, removes them from the draw, closes introductions and cancels upcoming plans. Restoration leaves their old dates and blocks closed. Flag fraud only after review. This adds in-app safety warnings for people who replied to that member. Confirm the notification and follow-up process before a public launch.
+- Deletion is available in Account settings, including during the feedback gate. Sign in within the last 15 minutes, open **Delete account**, and type **DELETE** to confirm. A suspended member can get short-lived access to deletion only. Both participants lose the associated chat and dates. Surviving partners receive cancellation alerts for upcoming confirmed dates.
+- Safety reports, blocks and suspensions can retain a coded link to the same Google subject. Open reports may briefly retain recipient IDs for warnings, without message text. Signing back in starts a fresh profile with any safety restrictions still in place. Prior aggregate ratings can remain. Restoring from backup requires preserving deletions and safety decisions made since that snapshot.
 - The browser resizes up to five photos and re-encodes them as JPEG before upload. A new selection replaces the album together. Only the count is public. Viewing any photo requires mutual profile interest or ownership.
+
+### Local checks and optional integrations
+
+Use `node --test test/two-members.test.js test/mail.test.js test/moderation.test.js test/accounts.test.js` for the pilot checks. The two-person test uses two independent sessions, a controlled clock, the real weekly scheduler and intercepted email requests. It substitutes synthetic Google identities at the provider exchange. No real Google login or external messages occur. For local UI review use the test picker instructions above, with delivery credentials unset.
+
+Live moderator access is off by default. Use only explicitly approved, verified Google subject IDs in the private `ADMIN_GOOGLE_SUBJECTS` allowlist, separated by commas. The loopback Alex role is restricted to fictional cases. Never configure a public email address, display name or test identity as a live role.
+
+Keep `ENABLE_DATE_EMAILS=false` until live delivery is separately approved. Only the exact value `true` enables delivery, and it requires production mode, test accounts disabled, a verified Resend sender in `EMAIL_FROM` and a sending key in `RESEND_API_KEY` in the private runtime. Never put these values in source control. A verified Google sign-in establishes which address is eligible for delivery. The single writer checks the SQLite outbox every 15 seconds. Date assignment or acceptance queues a confirmation and a reminder one hour before the start. Late confirmations serve as the reminder. A cancellation replaces queued notices and goes to the other participant. Test accounts never receive mail. Opting out removes queued notices. For recovery keep the queue and dates on the same database and avoid duplicate dispatchers.
 
 ## Main routes
 
@@ -107,7 +121,11 @@ See [Google’s OpenID Connect server flow](https://developers.google.com/identi
 | `/login` | Google sign-in |
 | `/testing` | Local test-account picker; unavailable in production |
 | `/app` | Actual authenticated dating app |
-| `/account` | Discovery controls, blocked accounts, profile editor link and logout |
+| `/account` | Discovery, email preferences, blocked accounts, sign-out and deletion |
+| `/privacy`, `/terms` | Public policies and support |
+| `GET /api/account`, `DELETE /api/account` | Private settings and confirmed deletion |
+| `POST /api/account/email` | Date email preference |
+| `/admin`, `/api/admin/cases` | Restricted reports, disputes and suspension reviews |
 | `/app#onboarding` | Profile, private photo and recurring events |
 | `/app#onboarding/times` | Edit weekly event choices |
 | `/app#matches/mutual` | Private rankings by time slot |
@@ -146,7 +164,7 @@ Tests cover real two-client HTTP flows, profile/photo stage gates, weekly assign
 
 For deployment, set NODE_ENV=production, HTTPS APP_URL, ENABLE_TEST_ACCOUNTS=false, and HOST as appropriate. Register the production Google callback. Use a Node-capable host with a private persistent disk and SQLite-aware backups. This is currently a single-process SQLite app; multiple server instances require shared storage and coordinated rate limiting.
 
-The `.openai/hosting.json` file is the earlier static thesis preview configuration, not a deployment of the Node application. Report disputes are recorded and flagged; an administrative adjudication interface is not included.
+The `.openai/hosting.json` file is the earlier static thesis preview configuration, not a deployment of the Node application. The review queue records case decisions without rewriting survey answers.
 
 ## Portrait credits
 
